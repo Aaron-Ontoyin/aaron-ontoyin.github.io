@@ -12,6 +12,10 @@ services:
       - "traefik.http.routers.aaronsite.rule=Host(`aaron-yin.com`) || Host(`www.aaron-yin.com`)"
       - "traefik.http.routers.aaronsite.tls=true"
       - "traefik.http.routers.aaronsite.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.aaronsite.middlewares=drift-pdf"
+      - "traefik.http.middlewares.drift-pdf.redirectregex.regex=^https?://(www\\.)?aaron-yin\\.com/papers/drift-or-immaturity\\.pdf$$"
+      - "traefik.http.middlewares.drift-pdf.redirectregex.replacement=https://arxiv.org/abs/2611.34991"
+      - "traefik.http.middlewares.drift-pdf.redirectregex.permanent=true"
 
 networks:
   web:
